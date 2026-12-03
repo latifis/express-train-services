@@ -27,16 +27,12 @@ const sendSuccess = (
   return res.status(statusCode).json(response);
 };
 
-const sendError = (
-  res,
-  { message = "Error", data = null, statusCode = 500 },
-) => {
+const sendError = (res, { message = "Error", statusCode = 500 }) => {
   const response = {
     status: "error",
     message,
-    data,
   };
   return res.status(statusCode).json(response);
 };
 
-module.exports = { createPaginationMeta, sendSuccess };
+module.exports = { createPaginationMeta, sendSuccess, sendError };

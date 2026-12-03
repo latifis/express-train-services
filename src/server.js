@@ -1,5 +1,6 @@
 const app = require("./app");
 const port = 3000;
+const { sendError } = require("./utils/response.utils");
 
 const routes = require("./routes/index.routes");
 
