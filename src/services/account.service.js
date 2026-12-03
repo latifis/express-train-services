@@ -3,6 +3,7 @@ const {
   getAccountById,
   getAccountsByStatus,
 } = require("../repositories/account.repository");
+const { createPaginationMeta } = require("../utils/response.utils");
 
 const getAccountsService = (query = {}) => {
   let accounts = query.status
@@ -19,12 +20,7 @@ const getAccountsService = (query = {}) => {
 
     return {
       data: accounts.slice(startIndex, endIndex),
-      pagination: {
-        currentPage: page,
-        limit,
-        totalData,
-        totalPages: Math.ceil(totalData / limit),
-      },
+      pagination: createPaginationMeta(page, limit, totalData),
     };
   }
   return {

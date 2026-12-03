@@ -13,9 +13,9 @@ const getAccountByIdController = (req, res) => {
   const paramId = req.params.id;
   const account = getAccountByIdService(paramId);
   if (account) {
-    res.status(200).json(account);
+    sendSuccess(res, { message: "Account found", data: account });
   } else {
-    res.status(404).json({ message: "Account not found" });
+    sendError(res, { message: "Account not found", statusCode: 404 });
   }
 };
 
