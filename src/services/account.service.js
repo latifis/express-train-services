@@ -2,6 +2,7 @@ const {
   getAccounts,
   getAccountById,
   getAccountsByStatus,
+  createAccount,
 } = require("../repositories/account.repository");
 const { createPaginationMeta } = require("../utils/response.utils");
 
@@ -33,4 +34,19 @@ const getAccountByIdService = (id) => {
   return getAccountById(id);
 };
 
-module.exports = { getAccountsService, getAccountByIdService };
+const createAccountService = (accountData) => {
+  console.log("accountData", accountData);
+  const newAccount = {
+    id: accountData.id,
+    name: accountData.name,
+    status: accountData.status,
+  };
+  const savedAccount = createAccount(newAccount);
+  return savedAccount;
+};
+
+module.exports = {
+  getAccountsService,
+  getAccountByIdService,
+  createAccountService,
+};

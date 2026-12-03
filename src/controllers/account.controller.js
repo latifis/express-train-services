@@ -1,7 +1,9 @@
 const {
   getAccountsService,
   getAccountByIdService,
+  createAccountService,
 } = require("../services/account.service");
+const { sendSuccess, sendError } = require("../utils/response.utils");
 
 const getAccountsController = (req, res) => {
   const query = req.query;
@@ -19,4 +21,19 @@ const getAccountByIdController = (req, res) => {
   }
 };
 
-module.exports = { getAccountsController, getAccountByIdController };
+const createAccountController = (req, res) => {
+  console.log("req.body", req.body);
+  const accountData = req.body;
+  const newAccount = createAccountService(accountData);
+  sendSuccess(res, {
+    message: "Account created successfully",
+    data: newAccount,
+    statusCode: 201,
+  });
+};
+
+module.exports = {
+  getAccountsController,
+  getAccountByIdController,
+  createAccountController,
+};

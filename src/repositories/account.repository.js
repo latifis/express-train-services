@@ -11,4 +11,14 @@ const getAccountById = (id) => {
   return data.find((acc) => acc.id === parseInt(id));
 };
 
-module.exports = { getAccounts, getAccountById, getAccountsByStatus };
+const createAccount = (accountData) => {
+  data.push(accountData);
+  return accountData;
+};
+
+module.exports = {
+  getAccounts,
+  getAccountById,
+  getAccountsByStatus,
+  createAccount,
+};
