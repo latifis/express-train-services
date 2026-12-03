@@ -9,7 +9,7 @@ app.get("/", (req, res) => {
 
 app.use("/api", routes);
 app.all("/*splat", (req, res) => {
-  res.status(404).json({ message: "Route not found" });
+  sendError(res, { message: "Route not found", statusCode: 404 });
 });
 
 app.listen(port, () => {
