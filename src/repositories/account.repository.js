@@ -1,6 +1,9 @@
 const data = require("../data/account.data.js");
 
-const getAccounts = () => {
+const getAccounts = (query) => {
+  if (query.status) {
+    return data.filter((acc) => acc.status === query.status);
+  }
   return data;
 };
 

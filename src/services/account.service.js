@@ -3,8 +3,8 @@ const {
   getAccountById,
 } = require("../repositories/account.repository");
 
-const getAccountsService = () => {
-  return getAccounts();
+const getAccountsService = (query) => {
+  return getAccounts(query);
 };
 
 const getAccountByIdService = (id) => {

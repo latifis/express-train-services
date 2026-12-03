@@ -4,7 +4,8 @@ const {
 } = require("../services/account.service");
 
 const getAccountsController = (req, res) => {
-  const accounts = getAccountsService();
+  const query = req.query;
+  const accounts = getAccountsService(query);
   res.json(accounts);
 };
 
