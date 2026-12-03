@@ -13,7 +13,7 @@ const getAccountByIdController = (req, res) => {
   const paramId = req.params.id;
   const account = getAccountByIdService(paramId);
   if (account) {
-    res.json(account);
+    res.status(200).json(account);
   } else {
     res.status(404).json({ message: "Account not found" });
   }
