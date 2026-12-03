@@ -1,8 +1,21 @@
-const { getAccounts } = require("../services/account.service");
+const {
+  getAccountsService,
+  getAccountByIdService,
+} = require("../services/account.service");
 
-const getAccountController = (req, res) => {
-  const accounts = getAccounts();
+const getAccountsController = (req, res) => {
+  const accounts = getAccountsService();
   res.json(accounts);
 };
 
-module.exports = { getAccountController };
+const getAccountByIdController = (req, res) => {
+  const paramId = req.params.id;
+  const account = getAccountByIdService(paramId);
+  if (account) {
+    res.json(account);
+  } else {
+    res.status(404).json({ message: "Account not found" });
+  }
+};
+
+module.exports = { getAccountsController, getAccountByIdController };

@@ -1,8 +1,14 @@
-// ambil data dari repository
-const { getAccounts } = require("../repositories/account.repository");
+const {
+  getAccounts,
+  getAccountById,
+} = require("../repositories/account.repository");
 
-const getAccount = () => {
+const getAccountsService = () => {
   return getAccounts();
 };
 
-module.exports = { getAccounts };
+const getAccountByIdService = (id) => {
+  return getAccountById(id);
+};
+
+module.exports = { getAccountsService, getAccountByIdService };

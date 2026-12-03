@@ -4,4 +4,8 @@ const getAccounts = () => {
   return data;
 };
 
-module.exports = { getAccounts };
+const getAccountById = (id) => {
+  return data.find((acc) => acc.id === parseInt(id));
+};
+
+module.exports = { getAccounts, getAccountById };
