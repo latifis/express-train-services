@@ -6,7 +6,7 @@ const {
 
 const router = express.Router();
 
-router.get("/accounts", getAccountsController);
-router.get("/accounts/:id", getAccountByIdController);
+router.get("/", getAccountsController);
+router.get("/:id", getAccountByIdController);
 
 module.exports = router;

@@ -1,14 +1,13 @@
 const app = require("./app");
 const port = 3000;
 
-const accountRoutes = require("./routes/account.routes");
+const routes = require("./routes/index.routes");
 
 app.get("/", (req, res) => {
   res.send("Hello World!");
 });
 
-// untuk account dst
-app.use("/api", accountRoutes);
+app.use("/api", routes);
 
 app.listen(port, () => {
   console.log(`Example app listening on port ${port}`);
